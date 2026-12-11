@@ -1,0 +1,29 @@
+{
+  "id": "./",
+  "name": "菜菜要发财 · 双色球幸运选号",
+  "short_name": "菜菜要发财",
+  "description": "菜菜的双色球幸运选号小工具：滚动选号、选号记录、号码统计和开奖查询。娱乐选号，理性购彩。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14070b",
+  "theme_color": "#17070b",
+  "categories": ["utilities", "lifestyle", "entertainment"],
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
