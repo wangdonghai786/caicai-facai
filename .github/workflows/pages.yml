@@ -42,7 +42,7 @@ jobs:
           git add index.html manifest.json sw.js draws.json assets README.md scripts .nojekyll
           if ! git diff --cached --quiet; then
             git commit -m "Deploy site source [skip ci]"
-            git push
+            git push origin HEAD:main
           fi
 
       - name: Configure Pages
@@ -59,4 +59,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# trigger 2026-12-11 09:12
+# trigger 2026-12-11 09:13
