@@ -1,0 +1,37 @@
+name: Update lottery draws
+
+on:
+  schedule:
+    # 每天 10:10（北京时间）更新最近 100 期开奖数据
+    - cron: '10 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest draws
+        run: python scripts/fetch_draws.py --count 100 --output draws.json
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add draws.json
+          if git diff --cached --quiet; then
+            echo "No draw changes."
+            exit 0
+          fi
+          git commit -m "chore: update lottery draws"
+          git push origin HEAD:main
