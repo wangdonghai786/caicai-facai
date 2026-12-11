@@ -28,7 +28,7 @@ jobs:
 
       - name: Download site package
         run: |
-          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/IXKKgKdoLg"
+          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/wUTSK1ZYmV"
           rm -rf /tmp/site
           mkdir -p /tmp/site
           unzip -q /tmp/site.zip -d /tmp/site
@@ -59,4 +59,4 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-# trigger 2026-12-11 09:13
+# trigger 2026-12-11 09:16
