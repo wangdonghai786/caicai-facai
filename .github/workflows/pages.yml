@@ -1,0 +1,60 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download site package
+        run: |
+          curl -L --fail -o /tmp/site.zip "https://aka.doubaocdn.com/s/IXKKgKdoLg"
+          rm -rf /tmp/site
+          mkdir -p /tmp/site
+          unzip -q /tmp/site.zip -d /tmp/site
+
+      - name: Commit site source
+        continue-on-error: true
+        run: |
+          cp -R /tmp/site/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html manifest.json sw.js draws.json assets README.md scripts .nojekyll
+          if ! git diff --cached --quiet; then
+            git commit -m "Deploy site source [skip ci]"
+            git push
+          fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
