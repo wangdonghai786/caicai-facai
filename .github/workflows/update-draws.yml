@@ -2,8 +2,10 @@ name: Update lottery draws
 
 on:
   schedule:
-    # 每天 10:10（北京时间）更新最近 100 期开奖数据
+    # 每天 10:10（北京时间）兜底更新最近 100 期开奖数据
     - cron: '10 2 * * *'
+    # 每周二、四、日 22:20（北京时间）开奖当晚更新
+    - cron: '20 14 * * 0,2,4'
   workflow_dispatch:
 
 permissions:
