@@ -2,21 +2,30 @@ name: Update lottery draws
 
 on:
   schedule:
-    # 每天 10:10（北京时间）兜底更新最近 100 期开奖数据
+    # 每天北京时间 10:10 和 22:10 各更新一次；22:10 用于开奖当晚核对
     - cron: '10 2 * * *'
-    # 每周二、四、日 22:20（北京时间）开奖当晚更新
-    - cron: '20 14 * * 0,2,4'
+    - cron: '10 14 * * *'
+  push:
+    paths:
+      - .sync/update.txt
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: update-lottery-draws
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -24,6 +33,7 @@ jobs:
           python-version: '3.12'
 
       - name: Fetch latest draws
+        # 官方接口失败时脚本会自动回退到 500 彩票网备用源
         run: python scripts/fetch_draws.py --count 100 --output draws.json
 
       - name: Commit changes
@@ -36,4 +46,5 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update lottery draws"
-          git push origin HEAD:main
+          git pull --rebase origin main
+          git push
