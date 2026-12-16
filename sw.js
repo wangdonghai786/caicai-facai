@@ -1,11 +1,12 @@
-/* 菜菜要发财 · 离线缓存 */
-const CACHE = 'caicai-lucky-v1.1.0';
+/* 幸运手账 · 离线缓存 */
+const CACHE = 'lucky-journal-v1.2.0';
 const SHELL = [
   './',
   './index.html',
   './manifest.json',
   './draws.json',
-  './assets/icon.svg'
+  './assets/icon-192.png',
+  './assets/icon-512.png'
 ];
 
 self.addEventListener('install', event => {
@@ -33,7 +34,7 @@ self.addEventListener('fetch', event => {
 
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
@@ -46,7 +47,7 @@ self.addEventListener('fetch', event => {
 
   if (url.pathname.endsWith('/draws.json')) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
